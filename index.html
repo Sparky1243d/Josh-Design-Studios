@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josh Design - Graphic Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #374151;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 4rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero-heading {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #111827;
+        }
+
+        .hero-heading .blue { color: #2563eb; }
+        .hero-heading .teal { color: #14b8a6; }
+        .hero-heading .green { color: #22c55e; }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #6b7280;
+            max-width: 32rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-outline:hover {
+            background: #f9fafb;
+        }
+
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Portfolio Gallery */
+        .portfolio {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.25rem;
+            color: #6b7280;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #f3f4f6;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background: #f9fafb;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon.blue { background: #dbeafe; }
+        .service-icon.orange { background: #fed7aa; }
+        .service-icon.green { background: #dcfce7; }
+
+        .service-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .service-icon.blue svg { color: #2563eb; }
+        .service-icon.orange svg { color: #ea580c; }
+        .service-icon.green svg { color: #16a34a; }
+
+        .service-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 1rem;
+        }
+
+        .service-description {
+            color: #6b7280;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-social {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-info {
+            color: #6b7280;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: row;
+            }
+
+            .contact-buttons {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero {
+                padding: 8rem 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-heading {
+                font-size: 3.75rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <span class="logo">Josh Design</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div>
+                        <h1 class="hero-heading">
+                            Turning ideas into 
+                            <span class="blue">visuals</span> 
+                            <span class="teal">that</span> 
+                            <span class="green">speak</span>
+                        </h1>
+                        
+                        <p class="hero-description">
+                            I create compelling visual identities, stunning brand experiences, 
+                            and designs that connect with your audience on an emotional level.
+                        </p>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="mailto:Specializedgraphicdesigner@gmail.com" class="btn btn-primary">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            Get In Touch
+                        </a>
+                        
+                        <button class="btn btn-outline">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            Download Resume
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery Section -->
+    <section class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">My Work</h2>
+                <p class="section-description">
+                    A showcase of my recent projects across different industries and design styles.
+                </p>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2Fe70381e8da3a41ff8377279f587fdb39?format=webp&width=800" alt="August promotional design with gradient typography">
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2F6524ba0ad2e14468bea1b341c086d549?format=webp&width=800" alt="Photography session booking promotional design">
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2F50846492d5334908a6f9238ab8086c08?format=webp&width=800" alt="Creative logo design with decorative hanging elements">
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2F7fee37fc0b6f438596d75f8b13647ecb?format=webp&width=800" alt="Professional photography studio branding design">
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2F359c0f4ad4de4f759bd4b8e8e0671c8b?format=webp&width=800" alt="Photo studio promotional material with camera lens">
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2Feef28435b2e849658b6e3947462779aa?format=webp&width=800" alt="Photography services promotional design">
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2F911011fa1e384aab87f029d368855d07?format=webp&width=800" alt="Construction and roofing company branding">
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://cdn.builder.io/api/v1/image/assets%2F9adbde3736354215a053d9978309cf18%2Fa6996d43eaaa4953b47da8ae034f13ea?format=webp&width=800" alt="Josh Lighting 3D logo design">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What I Create</h2>
+                <p class="section-description">
+                    From concept to completion, I deliver exceptional design solutions that elevate your brand.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon blue">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Logo Design</h3>
+                    <p class="service-description">
+                        Memorable logos that capture your brand's essence and make a lasting impression.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon orange">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Brand Identity</h3>
+                    <p class="service-description">
+                        Complete brand systems that tell your story across all touchpoints.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon green">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Print Design</h3>
+                    <p class="service-description">
+                        Business cards, brochures, and marketing materials that make an impact.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">Let's Create Something Amazing Together</h2>
+                <p class="section-description" style="margin-bottom: 3rem;">
+                    Ready to bring your vision to life? Get in touch and let's discuss your next project.
+                </p>
+                
+                <div class="contact-buttons">
+                    <a href="mailto:Specializedgraphicdesigner@gmail.com" class="btn btn-primary">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        Email Me
+                    </a>
+                    
+                    <div class="contact-social">
+                        <a href="https://www.facebook.com/share/1Ad3hkjCDW/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            Facebook
+                        </a>
+                        
+                        <a href="https://www.instagram.com/joshyedidiah?igsh=bHBleTNqZ3diYm9m" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.326-1.297-.878-.808-1.297-1.956-1.297-3.326 0-1.297.49-2.448 1.297-3.326.808-.878 1.956-1.297 3.326-1.297 1.297 0 2.448.49 3.326 1.297.878.808 1.297 1.956 1.297 3.326 0 1.297-.49 2.448-1.297 3.326-.808.878-1.956 1.297-3.326 1.297zm7.718-9.038h-2.297V6.988h2.297v.962zm-3.919 4.414c0-.808-.294-1.457-.882-1.947-.588-.49-1.273-.735-2.055-.735-.782 0-1.467.245-2.055.735-.588.49-.882 1.139-.882 1.947 0 .808.294 1.457.882 1.947.588.49 1.273.735 2.055.735.782 0 1.467-.245 2.055-.735.588-.49.882-1.139.882-1.947z"/>
+                            </svg>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <p><strong>Email:</strong> Specializedgraphicdesigner@gmail.com</p>
+                    <p>Available for freelance projects and collaborations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
